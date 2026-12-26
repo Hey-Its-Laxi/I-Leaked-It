@@ -1,0 +1,997 @@
+:root {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #e6f1f6;
+  background-color: #061019;
+  line-height: 1.5;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid #2b6f7a;
+  border-radius: 6px;
+  background: #0c2431;
+  color: #dbe9f0;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #123243;
+  border-color: #3d8a96;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #5fd0c0;
+  outline-offset: 1px;
+}
+
+button.primary {
+  padding: 0.55rem 1.3rem;
+  border-color: #5fd0c0;
+  background: #5fd0c0;
+  color: #04202a;
+  font-weight: 700;
+}
+
+button.primary:hover:not(:disabled) {
+  background: #7be0d2;
+  border-color: #7be0d2;
+}
+
+button.secondary {
+  padding: 0.55rem 1.05rem;
+}
+
+button.secondary[aria-expanded="true"] {
+  border-color: #5fd0c0;
+  color: #5fd0c0;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.5rem;
+  border-bottom: 1px solid #173a4c;
+  background: #08161f;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #f2f7fa;
+}
+
+.tagline {
+  margin: 0;
+  color: #9fb8c6;
+}
+
+.topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.content {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 3rem;
+}
+
+.banner {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.banner.error {
+  border: 1px solid #7e262e;
+  background: #2a1215;
+  color: #ffd9d9;
+}
+
+.banner.scanning {
+  border: 1px solid #2b6f7a;
+  background: #0c2431;
+  color: #dbe9f0;
+}
+
+.scanning-phase {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+  color: #5fd0c0;
+}
+
+.hint {
+  margin: 0.25rem 0 0;
+  color: #9fb8c6;
+  font-size: 0.85rem;
+}
+
+.intro {
+  padding: 1rem 1.1rem;
+  border: 1px solid #173a4c;
+  border-radius: 8px;
+  background: #0a1b27;
+  color: #9fb8c6;
+}
+
+/* Settings panel */
+
+.settings-panel {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid #173a4c;
+  border-radius: 10px;
+  background: #0a1b27;
+  color: #dbe9f0;
+}
+
+.settings-panel h2 {
+  margin-bottom: 0.6rem;
+  font-size: 1.1rem;
+  color: #f2f7fa;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle input {
+  accent-color: #5fd0c0;
+}
+
+.field {
+  margin-top: 0.75rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #dbe9f0;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #1f4a5c;
+  border-radius: 6px;
+  background: #07131c;
+  color: #e6f1f6;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+}
+
+.field input:focus {
+  outline: 2px solid #5fd0c0;
+  outline-offset: 1px;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.notice {
+  color: #3ecf8e;
+  font-weight: 600;
+}
+
+.settings-error {
+  color: #ff8a8a;
+  font-weight: 600;
+}
+
+.disclosure {
+  margin: 0.75rem 0 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid #173a4c;
+  color: #9fb8c6;
+  font-size: 0.85rem;
+}
+
+/* Report */
+
+.report {
+  padding: 1rem 1.15rem 1.25rem;
+  border: 1px solid #173a4c;
+  border-radius: 10px;
+  background: #081822;
+  color: #dbe9f0;
+}
+
+.report-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.report-head h2 {
+  margin-bottom: 0.15rem;
+  font-size: 1.3rem;
+  color: #f2f7fa;
+}
+
+.report-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  color: #9fb8c6;
+  font-size: 0.9rem;
+}
+
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.export-notice {
+  margin: 0.75rem 0 0;
+}
+
+/* Summary tiles: the whole block carries the risk color. */
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+
+.summary-tile {
+  flex: 1 1 100px;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #24465a;
+  border-radius: 8px;
+  background: #101f2c;
+}
+
+.summary-tile.tile-high {
+  border-color: #6e2a2f;
+  background: #2a1215;
+}
+
+.summary-tile.tile-medium {
+  border-color: #6f4a16;
+  background: #2a1d0e;
+}
+
+.summary-tile.tile-low {
+  border-color: #274c7c;
+  background: #0f2136;
+}
+
+.summary-tile.tile-info {
+  border-color: #24465a;
+  background: #101f2c;
+}
+
+.summary-tile.tile-not-checked {
+  border-color: #2b6f7a;
+  background: #0c1a25;
+}
+
+.summary-count {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f2f7fa;
+}
+
+.summary-label {
+  color: #9fb8c6;
+  font-size: 0.9rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin: 1rem 0 0.25rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid #173a4c;
+}
+
+.risk-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chip {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.chip-active {
+  border-color: #5fd0c0;
+  background: #5fd0c0;
+  color: #04202a;
+  font-weight: 700;
+}
+
+.chip-active:hover:not(:disabled) {
+  background: #7be0d2;
+  border-color: #7be0d2;
+}
+
+.viewer-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: #9fb8c6;
+}
+
+.viewer-filter select {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #1f4a5c;
+  border-radius: 6px;
+  background: #07131c;
+  color: #e6f1f6;
+}
+
+.viewer-filter select option {
+  background: #0a1b27;
+  color: #e6f1f6;
+}
+
+/* Collapsible viewer groups */
+
+.viewer-group {
+  margin-top: 0.65rem;
+  border: 1px solid #173a4c;
+  border-radius: 8px;
+  background: #0a1b27;
+}
+
+.group-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  list-style: none;
+  color: #f2f7fa;
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.group-summary::-webkit-details-marker {
+  display: none;
+}
+
+.group-summary::before {
+  content: "▸";
+  flex: 0 0 auto;
+  color: #5fd0c0;
+  font-size: 0.75rem;
+}
+
+.viewer-group[open] > .group-summary::before {
+  content: "▾";
+}
+
+.group-summary:hover {
+  background: rgba(95, 208, 192, 0.07);
+}
+
+.group-count {
+  padding: 0.02rem 0.5rem;
+  border: 1px solid #2b6f7a;
+  border-radius: 999px;
+  background: #0c2431;
+  color: #5fd0c0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.group-body {
+  padding: 0 0.75rem 0.75rem;
+}
+
+.group-body > * + * {
+  margin-top: 0.6rem;
+}
+
+/* Finding cards: the whole block carries the risk color. */
+
+.finding-card {
+  position: relative;
+  min-width: 0;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid #24465a;
+  border-radius: 8px;
+  background: #101f2c;
+  color: #dbe9f0;
+}
+
+.finding-card.risk-high {
+  border-color: #6e2a2f;
+  background: #2a1215;
+}
+
+.finding-card.risk-medium {
+  border-color: #6f4a16;
+  background: #2a1d0e;
+}
+
+.finding-card.risk-low {
+  border-color: #274c7c;
+  background: #0f2136;
+}
+
+.finding-card.risk-info {
+  border-color: #24465a;
+  background: #101f2c;
+}
+
+.finding-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-right: 2.2rem;
+}
+
+.risk-badge {
+  display: inline-block;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  background: #475467;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.risk-badge.risk-high {
+  background: #b42318;
+}
+
+.risk-badge.risk-medium {
+  background: #b54708;
+}
+
+.risk-badge.risk-low {
+  background: #175cd3;
+}
+
+.risk-badge.risk-info {
+  background: #475467;
+}
+
+.viewer-label {
+  color: #9fb8c6;
+  font-size: 0.85rem;
+}
+
+.finding-card h4 {
+  margin: 0.35rem 2.2rem 0.3rem 0;
+  font-size: 1rem;
+  color: #f2f7fa;
+}
+
+.observed {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+  color: #c7dde8;
+}
+
+/* Info symbol: What it means and Fix live behind it. */
+
+.finding-info {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.75rem;
+}
+
+.info-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid #2b6f7a;
+  border-radius: 999px;
+  background: #0c2431;
+  color: #5fd0c0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.88rem;
+  line-height: 1;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.info-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.info-toggle:hover {
+  background: #123243;
+  border-color: #5fd0c0;
+}
+
+.finding-info[open] .info-toggle {
+  background: #5fd0c0;
+  border-color: #5fd0c0;
+  color: #04202a;
+}
+
+.info-panel {
+  position: absolute;
+  top: 1.95rem;
+  right: 0;
+  z-index: 10;
+  width: min(21rem, calc(100vw - 4rem));
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #2b6f7a;
+  border-radius: 8px;
+  background: #07131c;
+  color: #dbe9f0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.info-panel dl {
+  margin: 0;
+}
+
+.info-panel dt {
+  margin-top: 0.55rem;
+  color: #7f9bab;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.info-panel dt:first-child {
+  margin-top: 0;
+}
+
+.info-panel dd {
+  margin: 0.1rem 0 0;
+  color: #e6f1f6;
+  overflow-wrap: anywhere;
+}
+
+.info-panel .fix {
+  color: #b9e4dd;
+}
+
+.info-panel .fix.no-fix {
+  color: #9fb8c6;
+}
+
+/* Not checked */
+
+.not-checked {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.not-checked li {
+  margin-bottom: 0.6rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px dashed #2b6f7a;
+  border-radius: 8px;
+  background: #101f2c;
+}
+
+.not-checked li:last-child {
+  margin-bottom: 0;
+}
+
+.not-checked-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: #f2f7fa;
+}
+
+.not-checked .reason {
+  margin: 0.2rem 0 0;
+  color: #9fb8c6;
+}
+
+.empty {
+  margin: 0;
+  color: #9fb8c6;
+}
+
+.group-body > .empty {
+  padding: 0.1rem 0.15rem 0.15rem;
+}
+
+/* Exposure dossier and location map */
+
+.dossier {
+  margin: 1rem 0 0;
+  padding: 1.1rem 1.15rem 1.2rem;
+  border: 1px solid #173a4c;
+  border-radius: 10px;
+  background: #07131c;
+  color: #dbe9f0;
+}
+
+.dossier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.dossier-kicker,
+.vpn-kicker {
+  margin: 0 0 0.25rem;
+  color: #5fd0c0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.dossier h2,
+.vpn-finder h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.35rem;
+  color: #f2f7fa;
+}
+
+.dossier-sub {
+  margin: 0;
+  color: #9fb8c6;
+  font-size: 0.9rem;
+  max-width: 62ch;
+}
+
+.dossier-tag {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #2b6f7a;
+  border-radius: 4px;
+  background: #0c2431;
+  color: #5fd0c0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.location-map {
+  margin: 0 0 0.9rem;
+}
+
+.location-map-frame {
+  border: 1px solid #173a4c;
+  border-radius: 10px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.location-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin-top: 0.5rem;
+  color: #9fb8c6;
+  font-size: 0.82rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+}
+
+.legend-public {
+  background: #f5a524;
+}
+
+.legend-leak {
+  background: #ff5d5d;
+}
+
+.legend-band {
+  background: #6f5a2b;
+  border: 1px solid #f5a524;
+  border-radius: 2px;
+}
+
+.dossier-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.75rem;
+}
+
+.dossier-card {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #173a4c;
+  border-radius: 8px;
+  background: #0a1b27;
+  min-width: 0;
+}
+
+.dossier-card h3 {
+  margin: 0 0 0.5rem;
+  color: #5fd0c0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dossier-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.5rem 0.9rem;
+  margin: 0;
+}
+
+.dossier-field {
+  min-width: 0;
+}
+
+.dossier-field-wide {
+  grid-column: 1 / -1;
+}
+
+.dossier-field dt {
+  color: #7f9bab;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dossier-field dd {
+  margin: 0.1rem 0 0;
+  color: #e6f1f6;
+  overflow-wrap: anywhere;
+}
+
+.dossier-mono {
+  white-space: pre-wrap;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.84rem;
+  color: #b9e4dd;
+}
+
+/* VPN leak finder: the whole block carries the verdict color. */
+
+.vpn-finder {
+  margin: 1rem 0 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid #24465a;
+  border-radius: 10px;
+  background: #0a1b27;
+  color: #dbe9f0;
+}
+
+.vpn-finder.verdict-leak {
+  border-color: #7e262e;
+  background: #2a1215;
+}
+
+.vpn-finder.verdict-warning {
+  border-color: #7a5117;
+  background: #2a1d0e;
+}
+
+.vpn-finder.verdict-ok {
+  border-color: #2f7a5e;
+  background: #0c231f;
+}
+
+.vpn-finder.verdict-unknown {
+  border-color: #24465a;
+  background: #101f2c;
+}
+
+.vpn-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.vpn-sub {
+  margin: 0;
+  color: #9fb8c6;
+  font-size: 0.9rem;
+}
+
+.vpn-verdict {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: #475467;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.vpn-verdict.verdict-leak {
+  background: #b42318;
+}
+
+.vpn-verdict.verdict-warning {
+  background: #b54708;
+}
+
+.vpn-verdict.verdict-ok {
+  background: #146c43;
+}
+
+.vpn-verdict.verdict-unknown {
+  background: #475467;
+}
+
+.vpn-signals {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.vpn-signal {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0 0 0.45rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #173a4c;
+  border-radius: 6px;
+  background: #07131c;
+}
+
+.vpn-signal:last-child {
+  margin-bottom: 0;
+}
+
+.vpn-badge {
+  flex: 0 0 auto;
+  min-width: 70px;
+  text-align: center;
+  padding: 0.14rem 0.45rem;
+  border-radius: 4px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: #475467;
+  color: #ffffff;
+}
+
+.vpn-status-leak .vpn-badge {
+  background: #b42318;
+}
+
+.vpn-status-warning .vpn-badge {
+  background: #b54708;
+}
+
+.vpn-status-ok .vpn-badge {
+  background: #146c43;
+}
+
+.vpn-status-info .vpn-badge {
+  background: #175cd3;
+}
+
+.vpn-signal-body {
+  min-width: 0;
+}
+
+.vpn-signal-body strong {
+  display: block;
+  color: #f2f7fa;
+  font-size: 0.92rem;
+}
+
+.vpn-signal-body p {
+  margin: 0.1rem 0 0;
+  color: #9fb8c6;
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+
+.vpn-finder .empty {
+  color: #9fb8c6;
+}
+
+@media (max-width: 640px) {
+  .dossier,
+  .vpn-finder {
+    padding: 0.85rem;
+  }
+
+  .vpn-signal {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}

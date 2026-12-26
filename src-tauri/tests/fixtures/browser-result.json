@@ -1,0 +1,77 @@
+{
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0",
+  "platform": "Win32",
+  "languages": ["en-US", "en"],
+  "timeZone": "Europe/Berlin",
+  "timeZoneOffsetMinutes": -60,
+  "screen": {
+    "width": 1920,
+    "height": 1080,
+    "pixelRatio": 1.25,
+    "colorDepth": 24
+  },
+  "threads": 8,
+  "deviceMemoryGb": 8,
+  "touchPoints": 10,
+  "cookieEnabled": true,
+  "canvas": {
+    "supported": true,
+    "hash": "9f2c4b7e1a6d0358"
+  },
+  "webgl": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "webrtc": {
+    "gathered": true,
+    "skipped": false,
+    "candidates": [
+      { "type": "host", "address": "192.168.1.23", "protocol": "udp" },
+      { "type": "host", "address": "7d1f3c9a2b4e.local", "protocol": "udp" },
+      { "type": "srflx", "address": "203.0.113.42", "protocol": "udp" }
+    ]
+  },
+  "userAgentData": {
+    "brands": [
+      { "brand": "Microsoft Edge", "version": "131" },
+      { "brand": "Chromium", "version": "131" },
+      { "brand": "Not_A Brand", "version": "24" }
+    ],
+    "mobile": false,
+    "platform": "Windows",
+    "platformVersion": "15.0.0",
+    "architecture": "x86",
+    "bitness": "64",
+    "model": "",
+    "fullVersionList": [
+      { "brand": "Microsoft Edge", "version": "131.0.0.0" },
+      { "brand": "Chromium", "version": "131.0.0.0" },
+      { "brand": "Not_A Brand", "version": "24.0.0.0" }
+    ]
+  },
+  "privacy": {
+    "doNotTrack": "1",
+    "globalPrivacyControl": false,
+    "localStorage": true,
+    "indexedDb": true,
+    "pdfViewerEnabled": true
+  },
+  "network": {
+    "effectiveType": "4g",
+    "downlinkMbps": 10,
+    "rttMs": 50,
+    "saveData": false
+  },
+  "fonts": ["Arial", "Calibri", "Segoe UI", "Times New Roman"],
+  "audio": {
+    "supported": true,
+    "hash": "3c7d1e9a5b2f4068"
+  },
+  "webgpu": {
+    "available": true,
+    "vendor": "intel",
+    "architecture": "gen-12lp",
+    "device": "0x9a49",
+    "description": "Intel(R) UHD Graphics 620"
+  }
+}
