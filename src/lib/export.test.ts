@@ -230,7 +230,7 @@ describe("buildHtmlExport", () => {
     const html = buildHtmlExport(sampleReport);
     expect(html).toContain("You, as seen from outside");
     expect(html).toContain('class="location-map-svg"');
-    expect(html).toContain("PUBLIC IP · Phoenix, Arizona, US");
+    expect(html).toContain("PUBLIC IP · Denver, Colorado, US");
     expect(html).toContain("VPN leak finder");
     expect(html).toContain("WebRTC public IP");
     expect(html).toContain("AS64500");
@@ -344,7 +344,7 @@ describe("buildJsonExport", () => {
   it("round-trips the exposure profile, including VPN signals and the map location", () => {
     const parsed = JSON.parse(buildJsonExport(sampleReport)) as Report;
     expect(parsed.exposure).toEqual(sampleReport.exposure);
-    expect(parsed.exposure.ip?.location?.city).toBe("Phoenix");
+    expect(parsed.exposure.ip?.location?.city).toBe("Denver");
     expect(parsed.exposure.vpn.signals).toHaveLength(6);
     expect(Object.keys(parsed.exposure).sort()).toEqual(["browser", "ip", "local", "vpn", "webrtc"]);
   });

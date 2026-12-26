@@ -93,16 +93,16 @@ const sampleFindings: Finding[] = [
 
 const sampleNotChecked: NotCheckedItem[] = [
   {
-    id: "web.webrtc",
+    id: "web.webgpu",
     viewer: "website",
-    title: "WebRTC connection addresses",
-    reason: "Offline mode is on.",
+    title: "WebGPU graphics details",
+    reason: "No WebGPU adapter is available in this browser.",
   },
   {
-    id: "web.public-ip",
+    id: "web.cookies",
     viewer: "website",
-    title: "Public IP address",
-    reason: "Offline mode is on.",
+    title: "Cookies",
+    reason: "The test page did not report the cookie setting.",
   },
 ];
 
@@ -116,13 +116,13 @@ const sampleExposure: ExposureProfile = {
     connectionType: "Broadband",
     flags: [],
     location: {
-      city: "Phoenix",
-      region: "Arizona",
+      city: "Denver",
+      region: "Colorado",
       country: "United States",
       countryCode: "US",
-      latitude: 33.4484,
-      longitude: -112.074,
-      timeZone: "America/Phoenix",
+      latitude: 39.7392,
+      longitude: -104.9903,
+      timeZone: "America/Denver",
       utcOffsetMinutes: -420,
     },
   },
@@ -147,7 +147,7 @@ const sampleExposure: ExposureProfile = {
     userAgent:
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0",
     languages: ["en-US", "en"],
-    timeZone: "America/Phoenix",
+    timeZone: "America/Denver",
     timeZoneOffsetMinutes: 420,
     screen: "1920 x 1080, pixel ratio 1, color depth 24",
     gpu: "Google Inc. (Intel) / ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)",

@@ -4,6 +4,10 @@ See what I tell websites.
 
 I Leaked It is a local desktop app for Windows 11. It runs a read-only scan on your own computer and shows what websites, internet peers, and devices on your local network can see about you. The top of each report is an exposure dossier ("You, as seen from outside"): the profile outsiders can build, a possible-location map, and a VPN leak finder.
 
+![Example report with sample data: exposure dossier, location map, VPN leak finder, summary, and grouped findings](docs/example-report.png)
+
+*Example report with sample data (shortened). No real values are shown.*
+
 A test page is served from a loopback address (`http://127.0.0.1:<random port>`) and opens in your system default browser. The page runs the browser checks on load, sends one result back to the app, and shows "You can close this tab." Rust code in the app reads local network state and builds one report. Risk levels are calculated only in the Rust backend.
 
 The report stays in memory on your computer. Nothing is uploaded. Closing the app discards the report unless you export it. The only file the app writes on its own is `settings.json` in its app config folder; exports go only to the path you pick in the Save dialog.

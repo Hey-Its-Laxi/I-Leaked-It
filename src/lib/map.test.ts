@@ -16,9 +16,9 @@ describe("location map", () => {
     const svg = buildLocationMapSvg(sampleReport.exposure);
     const circles = svg.match(/<circle /g) ?? [];
     expect(circles.length).toBeGreaterThan(250);
-    expect(svg).toContain("PUBLIC IP · Phoenix, Arizona, US");
-    // Phoenix: x = (-112.074 + 180) * 2 = 135.9, y = (90 - 33.4484) * 2 = 113.1.
-    expect(svg).toContain('cx="135.9" cy="113.1"');
+    expect(svg).toContain("PUBLIC IP · Denver, Colorado, US");
+    // Denver: x = (-104.9903 + 180) * 2 = 150.0, y = (90 - 39.7392) * 2 = 100.5.
+    expect(svg).toContain('cx="150.0" cy="100.5"');
     expect(svg).toContain('class="location-map-svg"');
     expect(svg).toContain('role="img"');
     expect(svg).not.toContain("http://");
@@ -67,7 +67,7 @@ describe("location map", () => {
     expect(svg).toContain("PUBLIC IP");
     expect(svg).toContain('stroke="#ff5d5d"');
     expect(svg).toContain('stroke-dasharray="5 4"');
-    expect(svg).not.toContain("PUBLIC IP · Phoenix");
+    expect(svg).not.toContain("PUBLIC IP · Denver");
   });
 
   it("falls back to a time zone band when there is no geolocation", () => {
@@ -127,9 +127,9 @@ describe("dossier helpers", () => {
 
     expect(valueOf(0, "Public IP")).toBe("203.0.113.42 (IPv4)");
     expect(valueOf(0, "Possible location")).toBe(
-      "Phoenix, Arizona, US · 33.4484° N, 112.0740° W",
+      "Denver, Colorado, US · 39.7392° N, 104.9903° W",
     );
-    expect(valueOf(0, "IP time zone")).toBe("America/Phoenix (UTC-07:00)");
+    expect(valueOf(0, "IP time zone")).toBe("America/Denver (UTC-07:00)");
     expect(valueOf(0, "ASN")).toBe("AS64500");
     expect(valueOf(0, "IP reputation flags")).toBe("None listed");
     expect(valueOf(1, "Status")).toBe("Consistent: WebRTC shows 203.0.113.42");
@@ -138,7 +138,7 @@ describe("dossier helpers", () => {
     expect(valueOf(2, "Domain / workgroup")).toBe("WORKGROUP (workgroup)");
     expect(valueOf(3, "Browser")).toBe("Microsoft Edge 131.0.0.0");
     expect(valueOf(3, "Operating system")).toBe("Windows · platform Win32 · version 15.0.0");
-    expect(valueOf(3, "Browser time zone")).toBe("America/Phoenix (UTC-07:00)");
+    expect(valueOf(3, "Browser time zone")).toBe("America/Denver (UTC-07:00)");
     expect(valueOf(4, "Fonts")).toBe("4 detected: Arial, Calibri, Segoe UI, Times New Roman");
     expect(valueOf(4, "Fingerprint ID")).toBe("4f2a91c07be35d18");
     expect(valueOf(5, "Privacy signals")).toContain("Do Not Track: not set");

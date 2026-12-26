@@ -139,7 +139,7 @@ function validCoordinates(point: GeoPoint | null): point is GeoPoint & {
   );
 }
 
-// "Phoenix, Arizona, US" style label built from the parts that exist.
+// "Denver, Colorado, US" style label built from the parts that exist.
 export function describePlace(point: GeoPoint | null): string {
   if (!point) {
     return "Unknown place";

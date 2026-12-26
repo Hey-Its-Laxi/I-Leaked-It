@@ -42,7 +42,7 @@ function linesOr(values: readonly string[], fallback = "Not reported"): string {
   return values.length > 0 ? values.join("\n") : fallback;
 }
 
-// "Phoenix, Arizona, US · 33.4484° N, 112.0740° W" from the parts that exist.
+// "Denver, Colorado, US · 39.7392° N, 104.9903° W" from the parts that exist.
 export function locationLine(point: GeoPoint | null): string {
   if (!point) {
     return "Not available";
