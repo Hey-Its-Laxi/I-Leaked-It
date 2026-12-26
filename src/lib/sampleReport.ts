@@ -54,10 +54,11 @@ const sampleFindings: Finding[] = [
     viewer: "local-network",
     risk: "high",
     title: "SMB file sharing listens on all interfaces",
-    observed: "TCP 445, all interfaces, process System, SMB file sharing",
+    observed:
+      "Protocol: TCP\nPort: 445 (SMB file sharing)\nAddress scope: all interfaces\nAddresses: 0.0.0.0, ::\nProcess: System",
     meaning:
-      "Other devices on your network can try to connect to this port. A firewall profile is off, so no rule stops them.",
-    fix: "Turn off file sharing or turn on your firewall for all profiles.",
+      "Other devices on your local network can try to connect to this port on every network adapter. A firewall profile is off, so Windows is not blocking connections.",
+    fix: "Turn on the Windows firewall for every profile, or stop the service that owns this port.",
   },
   {
     id: "net.listeners.loopback",
@@ -84,10 +85,11 @@ const sampleFindings: Finding[] = [
     viewer: "device-only",
     risk: "info",
     title: "Firewall",
-    observed: "Private profile: on, Public profile: on",
+    observed:
+      "Private: on, default inbound action: Block\nPublic: off, default inbound action: Block",
     meaning:
-      "The Windows firewall is on for each active network profile.",
-    fix: null,
+      "One or more active firewall profiles are off, so Windows is not blocking incoming connections on those networks.",
+    fix: "Turn on the Windows firewall for every network profile in Windows Security.",
   },
 ];
 
@@ -185,7 +187,7 @@ const sampleExposure: ExposureProfile = {
     addresses: ["192.168.1.23 (private)", "fe80::1234:5678:9abc:def0 (private)"],
     vpnAdapters: [],
     exposedServices: 6,
-    firewall: "Private: on, default inbound action: Block\nPublic: on, default inbound action: Block",
+    firewall: "Private: on, default inbound action: Block\nPublic: off, default inbound action: Block",
   },
   vpn: {
     signals: [
